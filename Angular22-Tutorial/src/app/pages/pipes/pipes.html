@@ -1,0 +1,117 @@
+<div class="mx-auto max-w-4xl space-y-4 rounded-2xl bg-white p-6 shadow-lg">
+    <h2 class="text-2xl font-bold text-gray-800">Angular 22 Built-In Pipes</h2>
+    
+    <section class="rounded-lg bg-blue-50 p-4">
+        <h3 class="mb-2 font-semibold text-blue-700">1. Async Pipe</h3>
+        @for (post of posts | async; track post.id) {
+            <p class="text-gray-700">Post {{post.id}}: {{post.title}}</p>
+        }
+    </section>
+
+    <section class="rounded-lg bg-green-50 p-4">
+        <h3 class="mb-2 font-semibold text-green-700">2. Currency Pipe</h3>
+        <p class="text-gray-700">Unformatted: {{price}}</p>
+        <p class="text-gray-700">Formatted: {{price | currency:'GBP'}}</p>
+    </section>
+
+    <section class="rounded-lg bg-purple-50 p-4">
+        <h3 class="mb-2 font-semibold text-purple-700">3. Date Pipe</h3>
+        <p>Default: {{today | date}}</p>
+        <p>Custom: {{today | date:'MM/dd/yyyy'}}</p>
+        <p>Medium: {{today | date:'medium'}}</p>
+    </section>
+    
+    <section class="rounded-lg bg-orange-50 p-4">
+        <h3 class="mb-2 font-semibold text-orange-700">4. Decimal Pipe</h3>
+        <p>{{dec | number}}</p>
+        <!--(min num integer digits).(min num decimal places)-(max num decimal places)-->
+        <p>{{dec | number:'1.2-2'}}</p>
+    </section>
+    
+    <section class="rounded-lg bg-pink-50 p-4">
+        <h3 class="mb-2 font-semibold text-pink-700">5. i18nPlural Pipe</h3>
+        <p>
+        {{items | i18nPlural:{
+            '=0' : 'No items',
+            '=1' : 'One item',
+            'other' : '# items'
+            }
+        }}
+    </p>
+    </section>
+    
+    <section class="rounded-lg bg-indigo-50 p-4">
+        <h3 class="mb-2 font-semibold text-indigo-700">6. i18nSelect Pipe</h3>
+        <p>
+            {{gender | i18nSelect:{
+                'man' : 'He/Him',
+                'woman' : 'She/Her',
+                'other' : 'They/Them'
+                }
+            }}
+        </p>
+    </section>
+    
+    <section class="rounded-lg bg-gray-50 p-4">
+        <h3 class="mb-2 font-semibold text-gray-700">7. JSON Pipe</h3>
+        <!-- Lets JSON output show in better format-->
+        <div class="rounded-lg bg-gray-700 text-lime-300 p-3"><pre>{{user | json}}</pre></div>
+        <!--<p>{{user | json}}</p>-->
+    </section>
+
+    <section class="rounded-lg bg-cyan-50 p-4">
+        <h3 class="mb-2 font-semibold text-cyan-700">8. Keyvalue Pipe</h3>
+        <div class="space-y-3">
+            @for (u of newUser | keyvalue; track u.key) {
+                <div class="rounded-xl bg-white text-gray-700 p-3"><p class="font-bold">{{u.key}}:</p><p>{{u.value}}</p></div>
+            }
+        </div>
+    </section>
+
+    <section class="rounded-lg bg-teal-50 p-4">
+        <h3 class="mb-2 font-semibold text-teal-700">9. Lowercase Pipe</h3>
+        <p class="text-gray-700">{{newTitle | lowercase}}</p>
+    </section>
+
+    <section class="rounded-lg bg-yellow-50 p-4">
+        <h3 class="mb-2 font-semibold text-yellow-700">10. Percent Pipe</h3>
+        <p class="text-gray-700">{{discount | percent}}</p>
+    </section>
+
+    <section class="rounded-lg bg-red-50 p-4">
+        <h3 class="mb-2 font-semibold text-red-700">11. Slice Pipe</h3>
+        <!--Starting index included, ending index excluded-->
+    <p class="text-gray-700">{{courses | slice:0:2}}</p>
+    </section>
+
+    <section class="rounded-lg bg-violet-50 p-4">
+        <h3 class="mb-2 font-semibold text-violet-700">12. Titlecase Pipe</h3>
+        <p class="text-gray-700">{{courseTitle | titlecase}}</p>
+    </section>
+
+    <section class="rounded-lg bg-emerald-50 p-4">
+        <h3 class="mb-2 font-semibold text-emerald-700">13. Uppercase Pipe</h3>
+        <p>{{title | uppercase}}</p>
+    </section>
+    
+    <section class="rounded-lg bg-amber-50 p-4">
+        <h3 class="mb-2 font-semibold text-amber-700">14. Signal with Pipes</h3>
+        <p class="text-gray-700">Cost: {{cost() | currency:'GBP'}}</p>
+        <p class="text-gray-700">Total: {{total() | currency:'GBP'}}</p>
+    </section>
+
+    <section class="rounded-lg bg-yellow-50 p-4">
+        <h3 class="mb-2 font-semibold text-yellow-700">15. ControlFlow Block with Pipes</h3>
+        @if (user) {
+            @for (u of user | keyvalue; track u.key) {
+                <p class="text-gray-700">{{u.key}}: {{u.value}}</p>
+            }
+        }
+        @else {
+            <p class="text-gray-700">No user available.</p>
+        }
+    </section>
+
+    <!--Pipe stacking is also a thing!-->
+    <!--<p>{{newTitle | lowercase | titlecase | slice:0:12}}</p>-->
+</div>

@@ -10,6 +10,7 @@ import { Signal } from './pages/signal/signal';
 import { Parent } from './pages/parent/parent';
 import { OtherParent } from './pages/other-parent/other-parent';
 import { SignalForms } from './pages/signal-forms/signal-forms';
+import { Pipes } from './pages/pipes/pipes';
 
 export const routes: Routes = [
     {
@@ -36,6 +37,10 @@ export const routes: Routes = [
     {
         path: 'pages/signal-forms',
         component: SignalForms
+    },
+    {
+        path: 'pages/pipes',
+        component: Pipes
     },
     {
         path: 'pages/parent',
