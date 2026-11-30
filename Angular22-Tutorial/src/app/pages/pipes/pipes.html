@@ -112,6 +112,21 @@
         }
     </section>
 
+    <section class="rounded-lg bg-pink-50 p-4">
+        <h3 class="mb-2 font-semibold text-pink-700">16. Custom Pipes - Truncate</h3>
+        <p class="text-gray-700">{{description() | truncate:50}}</p>
+    </section>
+
+    <section class="rounded-lg bg-blue-50 p-4">
+        <h3 class="mb-2 font-semibold text-blue-700">17. Custom Pipe - Role Display</h3>
+        @for (emp of employees; track emp.id) {
+            <div>
+                <p class="text-gray-700">Name: {{emp.name}}</p>
+                <p class="text-blue-700">Role: {{emp.role | role}}</p><br>
+            </div>
+        }
+    </section>
+
     <!--Pipe stacking is also a thing!-->
     <!--<p>{{newTitle | lowercase | titlecase | slice:0:12}}</p>-->
 </div>
