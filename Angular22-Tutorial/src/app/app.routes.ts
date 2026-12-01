@@ -11,6 +11,7 @@ import { Parent } from './pages/parent/parent';
 import { OtherParent } from './pages/other-parent/other-parent';
 import { SignalForms } from './pages/signal-forms/signal-forms';
 import { Pipes } from './pages/pipes/pipes';
+import { Lifecycle } from './pages/lifecycle/lifecycle';
 
 export const routes: Routes = [
     {
@@ -29,6 +30,10 @@ export const routes: Routes = [
     {
         path: 'pages/home',
         component: Home
+    },
+    {
+        path: 'pages/lifecycle',
+        component: Lifecycle
     },
     {
         path: 'pages/signal',

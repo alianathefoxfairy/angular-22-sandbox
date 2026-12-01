@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { form, FormField, required, email, minLength, FormRoot } from '@angular/forms/signals';
+import { Lifecycle } from '../lifecycle/lifecycle';
 
 @Component({
-  imports: [FormField, FormRoot],
+  imports: [FormField, FormRoot, Lifecycle],
   selector: 'app-signal-forms',
   styleUrl: './signal-forms.scss',
   templateUrl: './signal-forms.html',
