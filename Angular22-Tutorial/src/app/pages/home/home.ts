@@ -1,16 +1,23 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { ViewChild, ElementRef } from '@angular/core';
 import { Profile } from '../profile/profile';
 import { TextStyle } from '../../text-style';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [Profile, TextStyle],
+  imports: [Profile, TextStyle, RouterLink],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
 export class Home {
-  title = "Home Component";
+  showAnimationMsg = signal(false)
+
+  toggleMsg() {
+    this.showAnimationMsg.update(value => !value)
+  }
+  
+  /*title = "Home Component";
   price = 500;
   quantity = 2;
 
@@ -42,5 +49,5 @@ export class Home {
 
   showName(value: string){
     console.log(value);
-  }
+  }*/
 }

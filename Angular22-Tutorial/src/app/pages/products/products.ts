@@ -1,16 +1,26 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ShoppingService } from '../../services/shopping-service';
+import { CommonModule} from '@angular/common';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, CommonModule],
   selector: 'app-products',
   styleUrl: './products.scss',
   templateUrl: './products.html',
 })
-export class Products implements OnInit {
+export class Products {//implements OnInit {
 
-  protected shoppingService = inject(ShoppingService);
+  products = signal([
+    {id: 1, name: 'Laptop', price: 2000},
+    {id: 2, name: 'Smartphone', price: 500},
+    {id: 3, name: 'Headphones', price: 100},
+    {id: 4, name: 'Smart Watch', price: 200},
+    {id: 5, name: 'Camera', price: 1000},
+    {id: 6, name: 'Keyboard', price: 100},
+  ])
+
+  /*protected shoppingService = inject(ShoppingService);
 
   addProducts(){
     this.shoppingService.addToCart();
@@ -41,5 +51,5 @@ export class Products implements OnInit {
       category : category
     }});
     console.log(category);
-  }
+  }*/
 }

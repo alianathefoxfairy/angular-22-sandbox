@@ -17,7 +17,7 @@ import { PerformanceOptimization } from './pages/performance-optimization/perfor
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'pages/signal-forms',
+        redirectTo: 'pages/home',
         pathMatch: 'full',
     },
     {
@@ -31,6 +31,16 @@ export const routes: Routes = [
     {
         path: 'pages/home',
         component: Home
+    },
+    {   
+        path: 'pages/products',
+        //component: Products
+        // Lazy loading
+        loadComponent: () => import('./pages/products/products').then(c => c.Products)
+    },
+    {
+        path: 'product/:id',    //dynamic route parameter
+        loadComponent: () => import('./pages/product-details/product-details').then(c => c.ProductDetails)
     },
     {
         path: 'pages/lifecycle',
@@ -72,16 +82,7 @@ export const routes: Routes = [
         // Lazy loading
         loadComponent: () => import('./pages/contact/contact').then(c => c.Contact)
     },
-    {   
-        path: 'pages/products',
-        //component: Products
-        // Lazy loading
-        loadComponent: () => import('./pages/products/products').then(c => c.Products)
-    },
-    {
-        path: 'pages/product-details/:id',    //dynamic route parameter
-        component: ProductDetails
-    },
+
     {
         path: 'pages/dashboard',
         //component: Dashboard,
