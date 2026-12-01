@@ -12,6 +12,7 @@ import { OtherParent } from './pages/other-parent/other-parent';
 import { SignalForms } from './pages/signal-forms/signal-forms';
 import { Pipes } from './pages/pipes/pipes';
 import { Lifecycle } from './pages/lifecycle/lifecycle';
+import { PerformanceOptimization } from './pages/performance-optimization/performance-optimization';
 
 export const routes: Routes = [
     {
@@ -46,6 +47,10 @@ export const routes: Routes = [
     {
         path: 'pages/pipes',
         component: Pipes
+    },
+    {
+        path: 'pages/performance',
+        component: PerformanceOptimization
     },
     {
         path: 'pages/parent',

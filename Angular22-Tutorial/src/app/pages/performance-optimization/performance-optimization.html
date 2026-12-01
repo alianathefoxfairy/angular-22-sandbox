@@ -1,0 +1,126 @@
+<div class="min-h-screen bg-slate-950 px-6 py-12 text-white">
+    <div class="mx-auto max-w-6xl">
+        <!--Heading-->
+        <div class="mb-12 text-center">
+            <span class="rounded-full bg-blue-500/10 px-4 py-2 text-sm font-semibold text-slate-400">
+                Angular 22
+            </span>
+
+            <h1 class="mt-5 text-3xl font-bold md:text-4xl">
+                Performance Optimization
+            </h1>
+
+            <p class="mx-auto mt-3 max-w-2xl text-slate-400">
+                Explore practical techniques to build faster, smoother, and more efficient Angular applications.
+            </p>
+        </div>
+        <div class="grid gap-5 sm:grid-cold-2 lg:grid-cols-3">
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-blue-500/10 hover:border-sky-500">
+                <h3 class="text-2xl font-bold text-blue-500 mb-5">
+                    &#64;for with Track
+                </h3>
+                <p class="text-gray-600">Helps Angular efficiently identify and update list items instead of recreating the entire list.</p>
+            </div>
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-green-500/10 hover:border-emerald-500">
+                <h3 class="text-2xl font-bold text-green-500 mb-5">
+                    Signals
+                </h3>
+                <p class="text-gray-600">Track state changes and update the parts of the UI that depend on those signals.</p>
+            </div>
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-purple-500/10 hover:border-indigo-500">
+                <h3 class="text-2xl font-bold text-purple-500 mb-5">
+                    OnPush
+                </h3>
+                <p class="text-gray-600">Helps reduce unnecessary change detection in component trees.</p>
+            </div>
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-orange-500/10 hover:border-amber-500">
+                <h3 class="text-2xl font-bold text-orange-500 mb-5">
+                    Lazy Loading
+                </h3>
+                <p class="text-gray-600">Loads feature code only when the users navigate to the required route.</p>
+            </div>
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-pink-500/10 hover:border-pink-500">
+                <h3 class="text-2xl font-bold text-pink-500 mb-5">
+                    &#64;defer Block
+                </h3>
+                <p class="text-gray-600">Delays loading non-critical components until they are needed.</p>
+            </div>
+            <div class="max-w-xl m-2 mx-auto p-6 bg-slate-800/30 rounded-xl border border-gray-800 hover:bg-yellow-500/10 hover:border-yellow-500">
+                <h3 class="text-2xl font-bold text-yellow-500 mb-5">
+                    Avoid Unnecessary Computations
+                </h3>
+                <p class="text-gray-600">Avoid repeated calculations and use computed values when appropriate.</p>
+            </div>
+        </div>
+        <div class="mt-10 rounded-xl border border-blue-500/30 bg-blue-500/10 p-5 text-center">
+            <h3 class="text-2xl font-bold text-sky-500 mb-5">
+                    Build Faster. Optimize Smarter.
+            </h3>
+            <p class="text-gray-600">Six practical techniques for better Angular applications.</p>
+        </div>
+    </div>
+</div>
+
+<!--@for ControlFlow block with track-->
+<div class="max-w-xl m-2 mx-auto p-6 bg-white rounded-xl shadow-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-5">
+        Users List
+    </h2>
+
+    <button (click)="addUser()" class="px-5 py-2 mb-5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Add User</button>
+
+    <div class="space-y-3">
+        @for (user of users(); track user.id) {
+            <p>{{user.name}}</p>
+        }
+    </div>
+</div>
+<!--Signals Demo-->
+<div class="max-w-xl m-2 mx-auto p-6 bg-white rounded-xl shadow-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-5">
+        Signals Demo
+    </h2>
+
+    <div class="space-y-4">
+        <div class="p-4 bg-blue-50 rounded-lg">
+            <p class="text-gray-600">Count</p>
+            <p class="text-3xl font-bold text-blue-600">{{count()}}</p>
+        </div>
+        <div class="p-4 bg-green-50 rounded-lg">
+            <p class="text-gray-600">Double Count</p>
+            <p class="text-3xl font-bold text-green-600">{{doubleCount()}}</p>
+        </div>
+        <button (click)="count.update(value => value+1)" 
+            class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+            Increase Count
+        </button>
+    </div>
+</div>
+<!--OnPush Change Detection-->
+<div class="max-w-xl m-2 mx-auto p-6 bg-white rounded-xl shadow-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-5">
+        OnPush Component
+    </h2>
+    <div class="p-4 bg-purple-50 rounded-lg">
+        <p class="text-gray-600">Current Count</p>
+        <p class="text-3xl font-bold text-purple-600">{{count()}}</p>
+    </div>
+</div>
+<!--Deferred loading with @defer-->
+@defer (on viewport) {
+    <app-products />
+}
+@placeholder {
+    <div>
+        Product Recommendations will load here.
+    </div>
+}
+<!--Avoid Unnecessary Computations-->
+<div class="max-w-xl m-2 mx-auto p-6 bg-white rounded-xl shadow-lg">
+    <h2 class="text-2xl font-bold text-gray-800 mb-5">
+        Avoid Unnecessary Computations
+    </h2>
+    <div class="p-4 bg-pink-50 rounded-lg">
+        <p class="text-pink-600">Total: {{total()}}</p>
+    </div>
+</div>
