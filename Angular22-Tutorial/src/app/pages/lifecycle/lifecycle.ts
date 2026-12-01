@@ -1,7 +1,9 @@
 import { afterEveryRender, afterNextRender, Component, DestroyRef, inject, input, OnChanges, OnInit, signal, SimpleChanges } from '@angular/core';
+import { Eager } from '../eager/eager';
+import { Onpush } from '../onpush/onpush';
 
 @Component({
-  imports: [],
+  imports: [Eager, Onpush],
   selector: 'app-lifecycle',
   styleUrl: './lifecycle.scss',
   templateUrl: './lifecycle.html',

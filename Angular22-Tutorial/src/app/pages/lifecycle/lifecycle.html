@@ -4,4 +4,8 @@
     </h2>
 
     <button (click)="counter.update(c=>c+1)" class="px-5 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition">Increase</button>
+    <div class="mt-6 space-y-4">
+        <app-eager/>
+        <app-onpush [count]="counter()"/>
+    </div>
 </div>
