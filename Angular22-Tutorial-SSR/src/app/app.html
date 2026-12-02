@@ -1,0 +1,20 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-6">
+  <div class="w-full max-w-xl rounded-2xl bg-white p-10 text-center shadow-lg">
+    <!--<div class="mb-6 text 6xl">{{icon}}</div>-->
+    <h1 class="mb-3 text-3xl font-bold text-gray-800">
+      Welcome to Angular 22!
+    </h1>
+    <p class="mb-8 text-gray-500">Click the button if you like Angular</p>
+    <button (click)="onLike()" class="rounded-lg bg-blue-600 px-8 py-3 text-lg font-semibold text-white shadow-lg">Like</button>
+
+    @if (likeCount() > 0) {
+      <p class="mt-5 text-lg font-medium text-green-600">
+        You liked this page {{likeCount()}} times!
+      </p>
+    }
+  </div>
+  <!--@defer for hydration is deprecated in Angular 22, since incremental hydration is enabled by default-->
+  <!--@defer(hydrate on/when/never [viewport/idle/interaction/hover/immediate/timer(5s)]) {
+    <app-comments />
+  }-->
+</div>

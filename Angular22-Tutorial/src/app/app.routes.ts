@@ -17,7 +17,7 @@ import { PerformanceOptimization } from './pages/performance-optimization/perfor
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'pages/home',
+        redirectTo: 'pages/performance',
         pathMatch: 'full',
     },
     {
