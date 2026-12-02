@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { Products } from '../products/products';
+import { Lifecycle } from '../lifecycle/lifecycle';
 
 @Component({
-  imports: [Products],
+  imports: [Lifecycle],
   selector: 'app-performance-optimization',
   styleUrl: './performance-optimization.scss',
   templateUrl: './performance-optimization.html',
