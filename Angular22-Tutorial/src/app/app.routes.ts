@@ -13,6 +13,7 @@ import { SignalForms } from './pages/signal-forms/signal-forms';
 import { Pipes } from './pages/pipes/pipes';
 import { Lifecycle } from './pages/lifecycle/lifecycle';
 import { PerformanceOptimization } from './pages/performance-optimization/performance-optimization';
+import { DataExplorer } from './smart-data-explorer/pages/data-explorer/data-explorer';
 
 export const routes: Routes = [
     {
@@ -31,6 +32,10 @@ export const routes: Routes = [
     {
         path: 'pages/home',
         component: Home
+    },
+    {
+        path: 'smart-data-explorer/pages/data-explorer',
+        component: DataExplorer
     },
     {   
         path: 'pages/products',
